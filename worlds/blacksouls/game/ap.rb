@@ -16,6 +16,8 @@ module BSAP
   DEATH_SWITCHES = { 164 => 164, 211 => 227, 159 => 226, 169 => 201, 555 => 309, 174 => 306 }
   # beating the dragon in the prologue means it never fights you at Fort Ivern, so either win counts
   DEATH_SWITCHES[15] = 135
+  # a princess killed outside her own fight, like Behemoth's attack on Rapunzel's tower, still counts for that fight
+  DEATH_SWITCHES.update(179 => 156, 178 => 157, 176 => 158, 177 => 159)
   SLOT_FIGHT_BASE = 10000
 
   @locs = {}

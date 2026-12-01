@@ -50,6 +50,7 @@ A popup in the bottom left shows the item name and who it belongs to.
 - The prologue plays on its own copies of three Fort Ivern maps, so it shares its checks with Fort Ivern. Every prologue pickup is also at the same spot in Fort Ivern, and the dragon counts as the Drake Helkaiser check in either place. Whichever you do first sends the check, so nothing in the prologue can be missed
 - On a new game plus lap, pickups you already sent stay taken so the map only shows what is left. A few pickups that also move the story along still show, and picking one up again says Already sent
 - Elisabeth, Jeanne, the Golden Goose, Marianna (the Vampire), the Crestfallen Hero (the Demonbeast Hero) and the Talking Flower (the Lord of Corruption) count their boss check however they die, so killing one early or in the basement still sends it
+- The four demonic princesses count their boss check however they die too. Behemoth's attack kills whoever lives in Rapunzel's tower, and that still sends her check
 - Little Match Girl, the Demonbeast Hero and the Lord of Corruption only appear once all four princess rooms are cleared, and the logic expects that
 - Shops are not randomized
 - With Randomize Fairytale Books on, or the Ending C goal, bosses stop dropping their books and every book is somewhere in the multiworld. With it off, books stay where the normal game gives them

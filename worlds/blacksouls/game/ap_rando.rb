@@ -60,7 +60,7 @@ module Rando
              :enemies => p[:enemies], :enemy_scaling => p[:enemy_scaling], :prologue => p[:prologue], :companions => p[:companions],
              :books_needed => BSAP.books_needed }
     out = { :version => VERSION, :seed => p[:seed], :opts => opts, :place => {}, :spoiler => [], :drops => [],
-            :beauty_carries => !p[:books], :archipelago => true }
+            :beauty_carries => !p[:books], :archipelago => true, :deadlines_repaired => true }
     out[:rooms] = p[:rooms]
     out[:persona] = roll_persona(opts)
     out[:swaps] = roll_swaps(opts, out[:rooms], out[:persona])

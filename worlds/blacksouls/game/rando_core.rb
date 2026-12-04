@@ -49,6 +49,8 @@ module Rando
   JEANNE_ACTOR = 12
   RAPUNZEL_DEAD_SWITCH = 178
   # set when each princess dies, in the order Frog, Rapunzel, Snow White, Little Mermaid
+  # their Favor rings in the same order
+  PRINCESS_RINGS = [105, 108, 107, 106]
   PRINCESS_DEAD_SWITCHES = [179, 178, 176, 177]
   PRINCESS_COUNT_VARIABLE = 34
   FROG = 0
@@ -104,6 +106,8 @@ module Rando
     [:books, "Fairytale books in chests", "Off means books only come from fairytale bosses and story events. On also hides some in chests."],
     [:covenants, "Covenant rings in chests", "Off means a Favor ring only comes from its covenant. On can hide two of them in chests."],
     [:quest_items, "Quest items in chests", "Shuffles items an event asks for, like Jeanne's Ashes. Never onto a spot you can miss."],
+    [:dlc_safe, "Key items outside DLC areas", "Quest items and the Invitation stay out of the DLC areas unless they start there."],
+    [:princess_rings, "Shuffle princess rings", "Each princess covenant gives one of the four princess Favor rings at random."],
     [:princesses, "Shuffle princess rooms", "The four demonic princesses swap rooms. Each one keeps her own fight and covenant."],
     [:bosses, "Shuffle bosses", "Fairytale bosses trade arenas with each other, the rest likewise. Story flags stay put."],
     [:special, "Shuffle final bosses", "Final bosses and mimics join the fairytale bosses, books drop where they normally do. Best left off."],
@@ -113,7 +117,7 @@ module Rando
     [:prologue, "Shuffle the prologue", "Includes the prologue pigs and dragon in the shuffles above."],
     [:companions, "Shuffle companions", "Where you would meet one companion you get another. She then waits at her usual Holy Forest spot."]
   ]
-  DEFAULTS = { :enabled => true, :loot => true, :drops => true, :shops => false, :books => false, :covenants => false, :quest_items => true, :princesses => true, :bosses => true,
+  DEFAULTS = { :enabled => true, :loot => true, :drops => true, :shops => false, :books => false, :covenants => false, :quest_items => true, :dlc_safe => true, :princesses => true, :princess_rings => false, :bosses => true,
                :scaling => true, :enemies => true, :enemy_scaling => true, :prologue => true, :companions => true, :special => false }
 
   def self.settings
@@ -183,6 +187,7 @@ module Rando
     assign = opts[:loot] ? roll_loot(opts, out) : nil
     out[:drops] = opts[:drops] ? roll_drops(opts, out, assign) : []
     out[:shops] = opts[:shops] ? roll_shops(opts) : {}
+    out[:rings] = opts[:princess_rings] ? roll_rings(opts) : {}
     place_witch_flame(out)
     out
   end
@@ -218,6 +223,21 @@ module Rando
     order = [0, 1, 2, 3]
     return order unless opts[:princesses]
     RandoRng.new(opts[:seed], "princesses").shuffle(order)
+  end
+
+  # each princess covenant hands out the Favor ring of a random princess, her own included
+  def self.roll_rings(opts)
+    placed = RandoRng.new(opts[:seed], "rings").shuffle(PRINCESS_RINGS)
+    out = {}
+    PRINCESS_RINGS.each_with_index { |ring, i| out[ring] = placed[i] }
+    out
+  end
+
+  # the ring a covenant gives in place of its own
+  def self.princess_ring(params)
+    r = data
+    return nil unless r && r[:rings] && params[1] == 0 && params[2] == 0
+    r[:rings][params[0]]
   end
 
   def self.roll_persona(opts)
@@ -376,6 +396,37 @@ module Rando
     end
   end
 
+  # the DLC areas and every region you only reach through them
+  def self.dlc_region?(index)
+    while index && index >= 0
+      return true if RandoData::DLC_REGIONS.include?(index)
+      index = RandoData::REGIONS[index][1]
+    end
+    false
+  end
+
+  # with the option on a key item only lands in a DLC area where the normal game already puts it
+  def self.key_spot?(opts, spot, item)
+    return true unless opts[:dlc_safe] && dlc_region?(spot[1])
+    spot[2] == item[0] && spot[3] == item[1]
+  end
+
+  # a quest item drops from an enemy you meet outside the DLC areas, unless that enemy drops it normally
+  def self.drop_ok?(row, item)
+    return true unless quest_item?(item)
+    return true if row[2] == item[0] && row[3] == item[1]
+    row[6].any? { |r| !dlc_region?(r) }
+  end
+
+  def self.keep_drops_outside_dlc(rng, rows, items)
+    rows.each_with_index do |d, i|
+      next if drop_ok?(d, items[i])
+      others = (0...rows.size).select { |k| !quest_item?(items[k]) && drop_ok?(rows[k], items[i]) }
+      j = rng.pick(others)
+      items[i], items[j] = items[j], items[i]
+    end
+  end
+
   def self.quest_item?(item)
     RandoData::QUEST_ITEMS.include?([item[0], item[1]])
   end
@@ -394,14 +445,14 @@ module Rando
     index = pool.index { |p| p[0] == 0 && p[1] == INVITATION }
     if index
       item = pool.delete_at(index)
-      assign[rng.pick(safe_spots(locs, reachable(false)))] = item
+      assign[rng.pick(safe_spots(locs, reachable(false)).select { |l| key_spot?(opts, l, item) })] = item
     end
     careful = pool.select { |p| careful?(p) }
     pool -= careful
     free = rng.shuffle(locs.reject { |l| assign[l] })
     safe = free.select { |l| l[5] & (FLAG_QUEST | FLAG_PROLOGUE) == 0 }
     careful.each do |item|
-      spot = safe.shift
+      spot = safe.delete_at(safe.index { |l| !quest_item?(item) || key_spot?(opts, l, item) })
       assign[spot] = item
       free.delete(spot)
     end
@@ -428,6 +479,7 @@ module Rando
     groups.keys.sort.each do |key|
       rows = groups[key]
       items = rng.shuffle(rows.map { |d| [d[2], d[3]] })
+      keep_drops_outside_dlc(rng, rows, items) if opts[:dlc_safe]
       rows.each_with_index { |d, i| result << [d[0], d[1], items[i][0], items[i][1]] }
     end
     trade_boss_gear(rng, result, out, assign) if assign
@@ -922,6 +974,12 @@ module Rando
     r[:rooms].each_with_index do |who, room|
       lines << RandoData::PRINCESSES[room][:name] + "'s room: " + RandoData::PRINCESSES[who][:name]
     end
+    unless (r[:rings] || {}).empty?
+      lines << "" << "[Princess rings]"
+      PRINCESS_RINGS.each_with_index do |ring, i|
+        lines << RandoData::PRINCESSES[i][:name] + "'s covenant: " + $data_armors[r[:rings][ring]].name
+      end
+    end
     lines << "" << "[Companions]"
     r[:persona].each { |slot, who| lines << "Where you meet " + $data_actors[slot].name + ": " + $data_actors[who].name }
     lines << "" << "[Fights]"
@@ -1046,7 +1104,16 @@ class Game_Interpreter
   alias rando_command_128 command_128
   def command_128
     return true if rando_grant
-    rando_command_128
+    ring = Rando.princess_ring(@params)
+    return rando_command_128 unless ring
+    saved = @params
+    @params = saved.dup
+    @params[0] = ring
+    begin
+      rando_command_128
+    ensure
+      @params = saved
+    end
   end
 
   alias rando_command_301 command_301

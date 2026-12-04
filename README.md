@@ -62,8 +62,8 @@ Every option is explained in [the game guide](worlds/blacksouls/docs/en_Black%20
 - The Winter Gift from the mirror in the Garden of Snow, it is counted over several visits rather than picked up once
 - Items from the endings and the Ending C route, like Black Ash and Alice's Ribbon, since they come after the world you play through
 - The fairytale books companions give in their love scenes, they are handed out in a scene rather than found in the world
-- The two centaur groups stay, their battle script sets story switches
-- Story events stay with their arena, whoever fights there
+- The two centaur groups at Behemoth Ranch stay out of the enemy shuffle, their battle script shares a switch with the Pied Piper's rat call
+- Story progress stays with the arena, so beating whatever boss sits in Rapunzel's arena counts as clearing Gothel's Tower
 
 ## Quality of life
 

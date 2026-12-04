@@ -29,7 +29,8 @@ module BSAP
     { :seed => opt("rando_seed").to_i, :rooms => rooms, :books => on.call("books_shuffled"),
       :princesses => on.call("shuffle_princesses"), :companions => on.call("shuffle_companions"),
       :bosses => on.call("boss_shuffle"), :scaling => on.call("boss_scaling"),
-      :enemies => on.call("enemy_shuffle"), :prologue => opt("shuffle_prologue") ? on.call("shuffle_prologue") : true,
+      :enemies => on.call("enemy_shuffle"), :enemy_scaling => opt("enemy_scaling") ? on.call("enemy_scaling") : true,
+      :prologue => opt("shuffle_prologue") ? on.call("shuffle_prologue") : true,
       :special => on.call("special_boss_shuffle") }
   end
 end
@@ -56,7 +57,7 @@ module Rando
   def self.ap_roll(p)
     opts = { :seed => p[:seed], :loot => false, :drops => false, :books => p[:books], :covenants => false,
              :princesses => p[:princesses], :bosses => p[:bosses], :special => p[:special], :scaling => p[:scaling],
-             :enemies => p[:enemies], :prologue => p[:prologue], :companions => p[:companions],
+             :enemies => p[:enemies], :enemy_scaling => p[:enemy_scaling], :prologue => p[:prologue], :companions => p[:companions],
              :books_needed => BSAP.books_needed }
     out = { :version => VERSION, :seed => p[:seed], :opts => opts, :place => {}, :spoiler => [], :drops => [],
             :beauty_carries => !p[:books], :archipelago => true }

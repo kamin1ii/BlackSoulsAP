@@ -96,8 +96,14 @@ class BossScaling(DefaultOnToggle):
 
 
 class EnemyShuffle(DefaultOnToggle):
-    """Shuffle the regular enemy groups you meet on maps. Their HP and damage are scaled to the group they replace."""
+    """Shuffle the regular enemy groups you meet on maps."""
     display_name = "Enemy Shuffle"
+
+
+class EnemyScaling(DefaultOnToggle):
+    """Scale a shuffled enemy group so its HP, damage and souls match the group it replaces. Off keeps each group's
+    own strength and souls."""
+    display_name = "Enemy Scaling"
 
 
 class PauseMenuChecklist(DefaultOnToggle):
@@ -136,6 +142,7 @@ class BlackSoulsOptions(PerGameCommonOptions):
     shuffle_special_bosses: ShuffleSpecialBosses
     boss_scaling: BossScaling
     enemy_shuffle: EnemyShuffle
+    enemy_scaling: EnemyScaling
     shuffle_prologue: ShufflePrologue
     pause_menu_checklist: PauseMenuChecklist
     dorothy_targets_in_logic: DorothyTargetsInLogic

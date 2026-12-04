@@ -289,6 +289,7 @@ class BlackSoulsWorld(World):
             "special_boss_shuffle": bool(self.options.shuffle_special_bosses),
             "boss_scaling": bool(self.options.boss_scaling),
             "enemy_shuffle": bool(self.options.enemy_shuffle),
+            "enemy_scaling": bool(self.options.enemy_scaling),
             "shuffle_prologue": bool(self.options.shuffle_prologue),
             "pause_menu_checklist": bool(self.options.pause_menu_checklist),
         }

@@ -8,11 +8,12 @@ item from the multiworld. Beating a boss is also a check.
 The fights, rooms and companions are shuffled by the same engine as the standalone BLACK SOULS
 randomizer.
 
-- Boss Shuffle puts a different boss in each arena, scaled to the boss that normally lives there. Fairytale bosses, the ones that drop a fairytale book, trade only with each other and bring their book along, the rest trade among themselves. The Tortoise and Hare knights count as one boss
+- Boss Shuffle puts a different boss in each arena, scaled to the boss that normally lives there. Fairytale bosses, the ones that drop a fairytale book, trade only with each other and bring their book along, the rest trade among themselves. The Tortoise and Hare knights count as one boss, and the prologue dragon is played by whoever takes the Fort Ivern dragon
 - Shuffle Final Bosses has Cinderella, Mary Sue, Baphomet (the Black Trial at the bottom of Kun-Yan), the Black Goat (the last fight of the Ending D route) and mimics trade arenas with the fairytale bosses. Every fairytale book then drops in the same place as in the normal game to prevent Ending C softlocks, so leave it off for a more random game
 - Shuffle Demonic Princesses swaps the rooms of Princess Frog, Rapunzel, Snow White and the Little Mermaid. Each princess takes her own fight, covenant and book with her, and the logic follows her to her new room
 - Shuffle Companions means that where you would meet one companion you get another instead, and she then waits at her usual Holy Forest spot. Leaf, Dorothy, Elma, Victoria, Goose, Jeanne, Miranda, Red Hood, Catherine and Elisabeth are all in it
 - Shuffle the Prologue includes the prologue's pig fights and the dragon in Boss Shuffle and Enemy Shuffle, off keeps the opening as the normal game has it
+- Enemy Scaling scales a shuffled enemy group to the group it replaces. Off keeps each group's own strength and souls. White Rabbits always keep their own souls, drops and Wonderland music
 
 Story progress stays tied to the arena, so beating whatever boss sits in Rapunzel's arena counts
 as clearing Gothel's Tower.
